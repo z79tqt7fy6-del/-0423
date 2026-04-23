@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌳 臺南綠廊決策支持系統 - 分享指南</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .content {
+            padding: 40px;
+        }
+        .method {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        .method h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .method.recommended {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        }
+        .code {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+        }
+        .btn-success { background: #28a745; }
+        .btn-success:hover { background: #218838; }
+        .btn-info { background: #17a2b8; }
+        .btn-info:hover { background: #138496; }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌳 臺南綠廊決策支持系統</h1>
+            <h2>📤 分享指南</h2>
+        </div>
+
+        <div class="content">
+            <h2>如何分享分析結果給別人？</h2>
+
+            <div class="method recommended">
+                <h3>⭐ 推薦方案：分享ZIP壓縮包</h3>
+                <p><strong>適用對象：</strong>同事、主管、合作夥伴</p>
+                <p><strong>優點：</strong>簡單快速，包含所有互動式圖表</p>
+
+                <h4>步驟：</h4>
+                <ol>
+                    <li>找到壓縮包：<code>tainan_green_corridor_analysis.zip</code></li>
+                    <li>發送給對方（Email、雲端硬碟、微信等）</li>
+                    <li>對方解壓縮後，用瀏覽器打開 <code>index.html</code></li>
+                </ol>
+
+                <div class="code">
+                📁 壓縮包內容：<br>
+                ├── index.html (主頁面)<br>
+                ├── scheme_decision_matrix.html (⭐ 方案決策圖)<br>
+                ├── data_verification.html (數據驗證)<br>
+                ├── temperature_priority.html (溫度分析)<br>
+                └── ... (其他7個分析圖表)
+                </div>
+            </div>
+
+            <div class="method">
+                <h3>🌐 方案二：部署到免費靜態網站</h3>
+                <p><strong>適用對象：</strong>需要線上分享給多人查看</p>
+                <p><strong>平台選項：</strong></p>
+
+                <h4>🚀 Vercel (推薦)</h4>
+                <ol>
+                    <li>前往 <a href="https://vercel.com" target="_blank">vercel.com</a> 註冊</li>
+                    <li>上傳 <code>reports</code> 資料夾</li>
+                    <li>自動生成線上網址</li>
+                </ol>
+
+                <h4>📄 GitHub Pages</h4>
+                <ol>
+                    <li>建立 GitHub 倉庫</li>
+                    <li>上傳 <code>reports</code> 資料夾到 <code>docs</code> 目錄</li>
+                    <li>啟用 GitHub Pages</li>
+                </ol>
+            </div>
+
+            <div class="method">
+                <h3>💻 方案三：讓別人訪問你的本地Streamlit應用</h3>
+                <p><strong>適用對象：</strong>需要即時互動和數據上傳功能</p>
+
+                <h4>步驟：</h4>
+                <ol>
+                    <li>確保雙方在同一個網路（公司網路或共享WiFi）</li>
+                    <li>運行命令：<code>streamlit run app.py --server.address 0.0.0.0</code></li>
+                    <li>分享你的IP地址和端口（通常是8501）</li>
+                </ol>
+
+                <div class="warning">
+                    ⚠️ <strong>注意：</strong>需要網路連線，且對方能訪問你的電腦
+                </div>
+            </div>
+
+            <div class="method">
+                <h3>📊 方案四：匯出為PDF報告</h3>
+                <p><strong>適用對象：</strong>需要正式報告格式</p>
+
+                <h4>工具選項：</h4>
+                <ul>
+                    <li><strong>瀏覽器列印：</strong>開啟HTML文件 → 列印 → 儲存為PDF</li>
+                    <li><strong>線上工具：</strong>使用 html2pdf.com 或類似服務</li>
+                    <li><strong>專業工具：</strong>wkhtmltopdf 或 Puppeteer</li>
+                </ul>
+            </div>
+
+            <hr style="margin: 30px 0; border: none; border-top: 2px solid #dee2e6;">
+
+            <h3>📞 需要幫助？</h3>
+            <p>如果您在分享過程中遇到問題，可以：</p>
+            <ul>
+                <li>檢查檔案是否完整</li>
+                <li>確認瀏覽器支援（推薦Chrome/Safari）</li>
+                <li>聯絡技術支援</li>
+            </ul>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="index.html" class="btn btn-success">← 返回主頁面</a>
+                <a href="scheme_decision_matrix.html" class="btn btn-info">查看方案決策圖</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html></content>
+<parameter name="filePath">/Users/xueyuchen/Desktop/VS code/綠園道/reports/share_guide.html
